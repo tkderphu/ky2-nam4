@@ -1,0 +1,54 @@
+<!-- book/detail.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2>{{ book.title }}</h2>
+        <p class="text-muted">Tác giả: {{ book.author }}</p>
+        <h3 class="text-danger">{{ book.price|floatformat:0 }} VNĐ</h3>
+        <p>Tồn kho: <span class="badge bg-success">{{ book.stock_quantity }}</span></p>
+        
+        <p>{{ book.description }}</p>
+        
+        {% if book.stock_quantity > 0 %}
+            <a href="{% url 'add_to_cart' book.id %}" class="btn btn-primary btn-lg">Thêm vào giỏ hàng</a>
+        {% else %}
+            <button class="btn btn-secondary btn-lg" disabled>Hết hàng</button>
+        {% endif %}
+        
+        <hr class="my-4">
+        
+        <h4>Đánh giá ({{ ratings|length }})</h4>
+        {% if avg_rating %}
+            <p>Điểm trung bình: <strong>{{ avg_rating|floatformat:1 }}/5</strong> ⭐</p>
+        {% endif %}
+        
+        {% for rating in ratings %}
+        <div class="card mb-2">
+            <div class="card-body">
+                <strong>{{ rating.customer.name }}</strong> - 
+                {% for i in "12345" %}
+                    {% if forloop.counter <= rating.score %}⭐{% endif %}
+                {% endfor %}
+                <p class="mb-0 mt-2">{{ rating.comment }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="col-md-4">
+        <h4>Sách liên quan</h4>
+        {% for rec in recommended_books %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h6>{{ rec.title }}</h6>
+                <p class="text-muted mb-1">{{ rec.author }}</p>
+                <p class="text-danger mb-2">{{ rec.price|floatformat:0 }} VNĐ</p>
+                <a href="{% url 'book_detail' rec.id %}" class="btn btn-sm btn-outline-primary">Xem</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

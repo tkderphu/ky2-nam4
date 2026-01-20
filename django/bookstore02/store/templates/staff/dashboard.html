@@ -1,0 +1,44 @@
+<!-- staff/dashboard.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Dashboard Nhân Viên</h2>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header">Quản lý sách</div>
+            <div class="card-body">
+                <h5 class="card-title">Thêm & Cập nhật sách</h5>
+                <a href="{% url 'add_book' %}" class="btn btn-light">Thêm sách mới</a>
+                <a href="{% url 'book_list' %}" class="btn btn-light">Xem tất cả sách</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">Đơn hàng</div>
+            <div class="card-body">
+                <h5 class="card-title">Quản lý đơn hàng</h5>
+                <a href="/admin/store/order/" class="btn btn-light">Xem đơn hàng</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-header">Khách hàng</div>
+            <div class="card-body">
+                <h5 class="card-title">Quản lý khách hàng</h5>
+                <a href="/admin/store/customer/" class="btn btn-light">Xem khách hàng</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info mt-4">
+    <strong>Gợi ý:</strong> Sử dụng Admin Panel để quản lý chi tiết hơn: 
+    <a href="/admin/" class="alert-link">Đi tới Admin</a>
+</div>
+{% endblock %}
