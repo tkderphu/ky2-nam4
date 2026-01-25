@@ -1,0 +1,23 @@
+<!-- customer/login.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <h2>Đăng nhập</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Mật khẩu</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Đăng nhập</button>
+            <a href="{% url 'customer_register' %}" class="btn btn-link">Đăng ký tài khoản mới</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

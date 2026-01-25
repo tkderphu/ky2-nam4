@@ -1,0 +1,62 @@
+<!-- cart/checkout.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Thanh toán</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div class="row">
+        <div class="col-md-8">
+            <h4>Thông tin giao hàng</h4>
+            <div class="mb-3">
+                <label>Địa chỉ giao hàng</label>
+                <textarea name="address" class="form-control" required>{{ customer.address }}</textarea>
+            </div>
+            
+            <h4>Phương thức vận chuyển</h4>
+            {% for shipping in shipping_methods %}
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="shipping" value="{{ shipping.id }}" required>
+                <label class="form-check-label">
+                    {{ shipping.get_method_name_display }} - {{ shipping.fee|floatformat:0 }} VNĐ
+                </label>
+            </div>
+            {% endfor %}
+            
+            <h4 class="mt-4">Phương thức thanh toán</h4>
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="payment" value="cash" required>
+                <label class="form-check-label">Thanh toán khi nhận hàng</label>
+            </div>
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="payment" value="card">
+                <label class="form-check-label">Thẻ tín dụng/ghi nợ</label>
+            </div>
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="payment" value="bank">
+                <label class="form-check-label">Chuyển khoản ngân hàng</label>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Đơn hàng của bạn</h5>
+                </div>
+                <div class="card-body">
+                    {% for item in cart.cartitem_set.all %}
+                    <p>{{ item.book.title }} x {{ item.quantity }}<br>
+                       <small>{{ item.get_subtotal|floatformat:0 }} VNĐ</small></p>
+                    {% endfor %}
+                    <hr>
+                    <p><strong>Tạm tính: {{ cart.get_total|floatformat:0 }} VNĐ</strong></p>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-success btn-lg w-100 mt-3">Đặt hàng</button>
+        </div>
+    </div>
+</form>
+{% endblock %}
